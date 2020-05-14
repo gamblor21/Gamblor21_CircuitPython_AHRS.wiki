@@ -6,6 +6,9 @@ This library is my attempt to rewrite the C Arduino AHRS libraries to run direct
 ## Caution
 The AHRS algorithms can be processor intensive. I have tested on an SAMD51 and had acceptable results with the Mahony algorithm but less with Madgwick. Future faster processors may have better results. I have not attempted to port NXP Sensor Fusion yet.
 
+## Setup
+All included example code was based on the LSM9DS1 as that is what I had access to. If you have another 9DOF sensor (or a combination of multiple sensors that give you 9DOF) you will have to configure your code to read from that sensor properly.
+
 ## Calibration
 Any sensor will need calibration to work properly. There are more complete guides available (such as in the link above) but I have included a basic routine that has given acceptable results.
 
@@ -58,4 +61,7 @@ The following values are available from the filter:
 2. Pitch - Based on the y-axis how far up/down the sensor is tilted
 3. Roll - Based on the x-axis how far left/right the sensor is tilted
 
+You can also get the [quaternion](https://en.wikipedia.org/wiki/Quaternion) that the filter is holding internally by referencing the members `q0, q1, q2, q3`
 
+## Seeing Results
+The [Adafruit Sensor Fusion tutorial](https://learn.adafruit.com/how-to-fuse-motion-sensor-data-into-ahrs-orientation-euler-quaternions/webserial-visualizer) has a section on web serialization. The sample code will output values that can be read by this visualizer to see your results in action. Full credit to Adafruit (sorry I do not know who personally wrote it!) for this awesome tool to test with.
