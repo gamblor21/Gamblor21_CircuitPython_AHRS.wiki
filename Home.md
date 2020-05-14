@@ -28,5 +28,34 @@ You will see in the `mahony_simpletest.py` file where these values go.
 
 You will see in the `mahony_simpletest.py` file where these values go.
 
+## Fuse!
+The following is written for Mahony only. Madgwick is a similar process.
+
+The first step is to create the AHRS filter.
+
+`ahrs = mahony.Mahony(Kp, Ki, frequency)`
+
+You will have to experiment with Kp and Ki to find values that work best for you. Search for information on PID controllers for more information on these values.
+
+Frequency will be approximately how often you feed the filter new information in samples/second.
+
+Next you will feed the filter information every time you read it (pseudo code follows):
+
+```
+while True:
+     # read sensor values
+     gx, gy, gz = sensor.gyro
+     ax, ay, az = sensor.accelerometer
+     mx, my, mz = sensor.magnometer
+
+     ahrs.update(gx, gy, gz, ax, ay, az, mx, my, mz)
+```
+
+**The values to be read from the system are in radians/sec. Multiply by 57.20578 to get degrees/second.**
+
+The following values are available from the filter:
+1. Heading - Based on the z-axis the compass direction the sensor is facing (see the example to see how to convert to 0-360 degrees)
+2. Pitch - Based on the y-axis how far up/down the sensor is tilted
+3. Roll - Based on the x-axis how far left/right the sensor is tilted
 
 
