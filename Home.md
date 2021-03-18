@@ -27,7 +27,7 @@ You will see in the `mahony_simpletest.py` file where these values go.
 ### Calibrate Gyroscope
 1. Run `calibrate.calibrate()`
 2. Let the device sit perfectly still. Avoid any vibrations of the surface
-3. Note the average gx/gy/gz values
+3. Note the average gx/gy/gz values (the line that says Gyro: not the uncalibrated raw value above it)
 
 You will see in the `mahony_simpletest.py` file where these values go.
 
